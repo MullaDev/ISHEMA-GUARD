@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISHEMA GUARD — Official Download, Architecture Analyzer &amp; App Hub</title>
+  <meta name="description" content="Official ISHEMA GUARD download portal. Automatically detects your device architecture to deliver the best Android APK or Windows build, with protocol guides, download counts, and user reviews." />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="bg-mesh" aria-hidden="true"></div>
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+  <!-- ============================= NAVBAR ============================= -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="assets/icon.png" alt="ISHEMA GUARD Logo" class="brand-icon" />
+        <div class="brand-text">
+          <span class="brand-title"><span class="accent">ISHEMA</span> GUARD</span>
+          <span class="brand-sub">Official Release Hub</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#preview">Preview</a>
+        <a href="#downloads">Downloads</a>
+        <a href="#windows">Windows</a>
+        <a href="#protocols">Protocols</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#reviews">Reviews</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="sync-pill syncing" id="globalSyncPill" title="Check for latest releases and updates">
+          <span class="sync-dot"></span>
+          <span class="label-txt" id="globalSyncText">Syncing…</span>
+        </button>
+
+        <button type="button" class="sync-pill fx-pill fx-active" id="fxToggleBtn" title="Live FX: Snowfall (click to switch to Spiders)">
+          <i class="fa-solid fa-snowflake" id="fxIcon"></i>
+          <span class="label-txt" id="fxLabel">Snow</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="themeToggle" title="Toggle Light / Dark theme" aria-label="Toggle theme">
+          <i class="fa-solid fa-sun" id="themeIcon"></i>
+        </button>
+
+        <button type="button" class="btn btn-primary btn-sm hidden" id="openAdminBtn" aria-hidden="true">
+          <i class="fa-solid fa-cloud-arrow-up"></i>
+          <span>Admin Studio</span>
+        </button>
+
+        <button type="button" class="icon-btn mobile-toggle" id="mobileMenuBtn" aria-label="Open menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============================= HERO ============================= -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-pills">
+            <span class="badge badge-brand" id="heroAndroidBadge">
+              <i class="fa-brands fa-android"></i> Android v2.4
+            </span>
+            <span class="badge badge-cyan" id="heroWindowsBadge">
+              <i class="fa-brands fa-windows"></i> Windows v1.0.0
+            </span>
+            <span class="badge badge-emerald" id="heroConfigBadge">
+              <i class="fa-solid fa-bolt"></i> Cloud Config Sync
+            </span>
+          </div>
+
+          <h1>
+            Fast, Encrypted Tunneling —<br />
+            <span class="gradient-text">Built for Your Device Architecture</span>
+          </h1>
+
+          <p class="hero-lead">
+            Encrypted multi-protocol VPN for <strong>Android</strong> and <strong>Windows</strong>.
+            Auto-matches your device architecture and keeps downloads simple.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#downloads" class="btn btn-primary btn-lg">
+              <i class="fa-solid fa-download"></i>
+              <span>Get Your Build</span>
+            </a>
+            <a href="#how-it-works" class="btn btn-secondary btn-lg">
+              <i class="fa-solid fa-microchip"></i>
+              <span>How It Works</span>
+            </a>
+            <a href="https://t.me/DemonTunnel" target="_blank" rel="noopener" class="btn btn-ghost btn-lg">
+              <i class="fa-brands fa-telegram"></i>
+              <span>Community</span>
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-chip">
+              <div class="stat-chip-value" id="heroTotalDownloads">0</div>
+              <div class="stat-chip-label">Total Downloads</div>
+            </div>
+            <div class="stat-chip">
+              <div class="stat-chip-value">
+                <span id="heroAvgRating">—</span>
+                <i class="fa-solid fa-star" style="color:#fbbf24;font-size:0.95rem;"></i>
+              </div>
+              <div class="stat-chip-label"><span id="heroReviewCount">0</span> User Ratings</div>
+            </div>
+            <div class="stat-chip">
+              <div class="stat-chip-value">7</div>
+              <div class="stat-chip-label">Tunnel Protocols</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Smart Device & ABI Architecture Analyzer Card -->
+        <aside class="analyzer-card" aria-label="Smart Device Architecture Analyzer">
+          <div class="analyzer-head">
+            <div class="analyzer-title">
+              <div class="analyzer-icon"><i class="fa-solid fa-microchip"></i></div>
+              <div>
+                <div>Smart Architecture Analyzer</div>
+                <div style="font-size:0.74rem;color:var(--text-muted);font-weight:500;">Detects the best build for your device</div>
+              </div>
+            </div>
+            <span class="badge badge-emerald" id="analyzerConfidence">Analyzing…</span>
+          </div>
+
+          <div class="device-summary">
+            <div class="device-row">
+              <span class="k">Detected Platform</span>
+              <span class="v" id="detOs">Scanning…</span>
+            </div>
+            <div class="device-row">
+              <span class="k">CPU / Architecture</span>
+              <span class="v mono" id="detArch">Detecting…</span>
+            </div>
+            <div class="device-row">
+              <span class="k">Device Hint / Specs</span>
+              <span class="v" id="detSpecs">—</span>
+            </div>
+            <div class="device-row">
+              <span class="k">Recommended Build</span>
+              <span class="v" id="detBestBuild" style="color:var(--emerald);">—</span>
+            </div>
+          </div>
+
+          <div style="font-size:0.72rem;color:var(--text-dim);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;">
+            ABI Resolution Chain
+          </div>
+          <div class="abi-chain" id="abiChain">
+            <span class="abi-step">Scanning…</span>
+          </div>
+
+          <p class="analyzer-reason" id="detReason">
+            Reading browser architecture hints to select the lightest, fastest installer for your device.
+          </p>
+
+          <button type="button" class="btn btn-emerald btn-lg btn-full" id="recommendedDownloadBtn">
+            <i class="fa-solid fa-download"></i>
+            <span id="recommendedDownloadLabel">Preparing Recommended Download…</span>
+          </button>
+
+          <div class="field" style="margin-top:14px;margin-bottom:0;">
+            <label for="manualPresetSelect">Downloading for another phone or PC?</label>
+            <select id="manualPresetSelect" class="select"></select>
+          </div>
+
+          <div class="analyzer-meta">
+            <span id="detVersionMeta">Android v2.4 • Windows v1.0.0</span>
+            <span id="detForceFlag"></span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================= LIVE SYNC STRIP ============================= -->
+    <section class="sync-strip" aria-label="Service Status">
+      <div class="container">
+        <div class="sync-grid">
+          <div class="source-card">
+            <div class="source-left">
+              <div class="source-ico"><i class="fa-solid fa-cloud"></i></div>
+              <div style="min-width:0;">
+                <div class="source-title">Release Service</div>
+                <div class="source-detail" id="syncFsDetail">Checking…</div>
+              </div>
+            </div>
+            <span class="badge badge-muted" id="syncFsBadge">Checking</span>
+          </div>
+
+          <div class="source-card">
+            <div class="source-left">
+              <div class="source-ico"><i class="fa-solid fa-box-open"></i></div>
+              <div style="min-width:0;">
+                <div class="source-title">Download Mirror</div>
+                <div class="source-detail" id="syncGhDetail">Checking…</div>
+              </div>
+            </div>
+            <span class="badge badge-muted" id="syncGhBadge">Checking</span>
+          </div>
+
+          <div class="source-card">
+            <div class="source-left">
+              <div class="source-ico"><i class="fa-solid fa-sliders"></i></div>
+              <div style="min-width:0;">
+                <div class="source-title">Config Network</div>
+                <div class="source-detail" id="syncGenDetail">Checking…</div>
+              </div>
+            </div>
+            <span class="badge badge-muted" id="syncGenBadge">Checking</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= APP HOME SHOWCASE ============================= -->
+    <section class="section" id="preview">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">App Preview</div>
+            <h2>Home Screen on Windows &amp; Android</h2>
+          </div>
+          <div class="seg-tabs">
+            <span class="badge badge-brand"><i class="fa-brands fa-android"></i> Samsung S26 Frame</span>
+            <span class="badge badge-cyan"><i class="fa-brands fa-windows"></i> Windows 11 Frame</span>
+          </div>
+        </div>
+
+        <div class="showcase-grid">
+          <figure class="showcase-card showcase-pc">
+            <div class="showcase-stage stage-pc">
+              <div class="win-monitor">
+                <div class="win-webcam" aria-hidden="true"></div>
+                <div class="win-screen">
+                  <!-- Crisp layered Windows 11 dark Bloom wallpaper -->
+                  <svg class="win-bloom" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <defs>
+                      <radialGradient id="wbBg" cx="50%" cy="48%" r="68%">
+                        <stop offset="0%" stop-color="#14326e"/>
+                        <stop offset="52%" stop-color="#0b1736"/>
+                        <stop offset="100%" stop-color="#050914"/>
+                      </radialGradient>
+                      <linearGradient id="p1" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.95"/>
+                        <stop offset="50%" stop-color="#2563eb" stop-opacity="0.88"/>
+                        <stop offset="100%" stop-color="#1e3a8a" stop-opacity="0.72"/>
+                      </linearGradient>
+                      <linearGradient id="p2" x1="100%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.92"/>
+                        <stop offset="55%" stop-color="#1d4ed8" stop-opacity="0.85"/>
+                        <stop offset="100%" stop-color="#172554" stop-opacity="0.65"/>
+                      </linearGradient>
+                      <linearGradient id="p3" x1="20%" y1="100%" x2="80%" y2="0%">
+                        <stop offset="0%" stop-color="#1e40af" stop-opacity="0.8"/>
+                        <stop offset="50%" stop-color="#3b82f6" stop-opacity="0.92"/>
+                        <stop offset="100%" stop-color="#818cf8" stop-opacity="0.85"/>
+                      </linearGradient>
+                      <filter id="bloomSoft" x="-20%" y="-20%" width="140%" height="140%">
+                        <feGaussianBlur stdDeviation="2.5"/>
+                      </filter>
+                    </defs>
+                    <rect width="1200" height="720" fill="url(#wbBg)"/>
+                    <g filter="url(#bloomSoft)">
+                      <path d="M560,360 C460,210 560,60 720,90 C840,115 805,275 645,355 Z" fill="url(#p1)"/>
+                      <path d="M620,370 C790,260 950,310 920,445 C895,555 735,515 620,395 Z" fill="url(#p2)"/>
+                      <path d="M585,380 C430,520 260,475 295,330 C325,210 475,260 585,360 Z" fill="url(#p3)"/>
+                      <path d="M605,365 C555,545 430,655 570,665 C715,675 745,510 620,370 Z" fill="url(#p1)" opacity="0.9"/>
+                      <path d="M590,340 C395,250 300,110 435,85 C560,62 615,215 605,345 Z" fill="url(#p2)" opacity="0.85"/>
+                      <path d="M615,350 C760,185 955,140 945,275 C935,385 755,390 615,360 Z" fill="url(#p3)" opacity="0.88"/>
+                    </g>
+                    <circle cx="600" cy="360" r="190" fill="#38bdf8" opacity="0.09"/>
+                  </svg>
+                  <div class="win-app-window">
+                    <img src="assets/pc-app-real.png" alt="Real ISHEMA GUARD Windows app home screen" loading="lazy" />
+                  </div>
+                  <div class="win-taskbar" aria-hidden="true">
+                    <div class="tb-icons">
+                      <span class="tb-ico tb-start">
+                        <svg viewBox="0 0 24 24" width="14" height="14"><rect x="2" y="2" width="9" height="9" rx="1" fill="#38bdf8"/><rect x="13" y="2" width="9" height="9" rx="1" fill="#38bdf8"/><rect x="2" y="13" width="9" height="9" rx="1" fill="#0ea5e9"/><rect x="13" y="13" width="9" height="9" rx="1" fill="#0ea5e9"/></svg>
+                      </span>
+                      <span class="tb-ico"><i class="fa-solid fa-magnifying-glass"></i></span>
+                      <span class="tb-ico tb-folder"><i class="fa-solid fa-folder"></i></span>
+                      <span class="tb-ico tb-active">
+                        <img src="assets/icon.png" alt="" />
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <figcaption class="showcase-caption">
+              <div>
+                <strong>Windows Desktop</strong>
+                <span>Actual Windows app inside Windows 11 Bloom frame</span>
+              </div>
+              <a href="#windows" class="btn btn-secondary btn-sm">Get Windows</a>
+            </figcaption>
+          </figure>
+
+          <figure class="showcase-card showcase-phone">
+            <div class="showcase-stage stage-phone">
+              <div class="s26-device">
+                <span class="s26-btn s26-vol" aria-hidden="true"></span>
+                <span class="s26-btn s26-pwr" aria-hidden="true"></span>
+                <div class="s26-screen">
+                  <span class="s26-camera" aria-hidden="true"></span>
+                  <img src="assets/android-app-real.jpg" alt="Real ISHEMA GUARD Android app home screen inside Samsung S26 frame" loading="lazy" />
+                </div>
+              </div>
+            </div>
+            <figcaption class="showcase-caption">
+              <div>
+                <strong>Android App</strong>
+                <span>Actual Android app inside Samsung S26 frame</span>
+              </div>
+              <a href="#downloads" class="btn btn-primary btn-sm">Get Android</a>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= MATCHED DOWNLOADS ============================= -->
+    <section class="section" id="downloads">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">Smart Download</div>
+            <h2>Your Matched Downloads</h2>
+            <p class="section-desc">
+              Only your detected Android build plus Windows. Files save as <code class="mono">ISHEMA GUARD [version]</code>.
+            </p>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <span class="badge badge-brand" id="androidVersionTag">Android v2.4</span>
+            <span class="badge badge-amber hidden" id="androidForceBadge"><i class="fa-solid fa-triangle-exclamation"></i> Required</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="resyncBtn">
+              <i class="fa-solid fa-rotate"></i> Check Updates
+            </button>
+          </div>
+        </div>
+
+        <div class="builds-grid" id="matchedBuildsGrid"></div>
+
+        <div class="notes-panel compact">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+              <h3 style="margin:0;font-family:var(--font-display);font-size:1rem;">
+                <i class="fa-solid fa-sparkles" style="color:var(--brand-bright);margin-right:6px;"></i>
+                What&rsquo;s New
+              </h3>
+              <span class="badge badge-emerald" id="matchedAbiPill">Auto-Matched</span>
+            </div>
+            <ul class="notes-list" id="androidReleaseNotes"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= WINDOWS DESKTOP ============================= -->
+    <section class="section" id="windows">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">Windows 10 / 11 (x64)</div>
+            <h2>ISHEMA GUARD for Windows</h2>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span class="badge badge-cyan" id="windowsVersionTag">Windows v1.0.0</span>
+            <span class="badge badge-amber hidden" id="windowsForceBadge"><i class="fa-solid fa-triangle-exclamation"></i> Required</span>
+          </div>
+        </div>
+
+        <div class="windows-hero-card">
+          <div>
+            <div class="builds-grid" id="windowsBuildsGrid"></div>
+
+            <div style="margin-top:16px;">
+              <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-dim);margin-bottom:6px;">
+                SHA-256 Checksum
+              </div>
+              <div class="sha-box">
+                <i class="fa-solid fa-fingerprint" style="color:var(--emerald);"></i>
+                <span id="windowsShaText" style="flex:1;">Verified checksum appears here once published.</span>
+                <button type="button" class="btn btn-ghost btn-sm" id="copyWinShaBtn" title="Copy SHA-256">
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+              </div>
+              <div style="font-size:0.74rem;color:var(--text-dim);margin-top:6px;">
+                Verify: <code class="mono" id="winVerifyCmd">Get-FileHash ".\ISHEMA GUARD 1.0.0.exe" -Algorithm SHA256</code>
+              </div>
+            </div>
+
+            <ul class="notes-list" id="windowsReleaseNotes" style="margin-top:14px;"></ul>
+          </div>
+
+          <div class="picker-box" style="background:var(--surface);">
+            <h3 style="margin:0 0 10px;font-family:var(--font-display);font-size:1rem;">
+              <i class="fa-brands fa-windows" style="color:var(--cyan);margin-right:8px;"></i>
+              Windows Support
+            </h3>
+            <ul class="check-list">
+              <li><i class="fa-solid fa-circle-check ok"></i> <span>SSH Direct &amp; HTTP CONNECT</span></li>
+              <li><i class="fa-solid fa-circle-check ok"></i> <span>SlowDNS (DNSTT)</span></li>
+              <li><i class="fa-solid fa-circle-check ok"></i> <span>Hysteria v1 / UDP</span></li>
+              <li><i class="fa-solid fa-circle-check ok"></i> <span>VMess, VLESS, Trojan &amp; JSON</span></li>
+              <li><i class="fa-solid fa-circle-check ok"></i> <span>Whole-device TUN + Secure Storage</span></li>
+              <li><i class="fa-solid fa-clock pending"></i> <span>SSL/TLS &amp; SSL+Payload (coming soon)</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= PROTOCOLS ============================= -->
+    <section class="section" id="protocols">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">Tunneling Stack</div>
+            <h2>Supported Protocols</h2>
+            <p class="section-desc">Tap any card to see its packet flow.</p>
+          </div>
+          <div class="seg-tabs" id="protocolFilterTabs" role="tablist">
+            <button type="button" class="seg-tab active" data-filter="all">All (7)</button>
+            <button type="button" class="seg-tab" data-filter="android">Android</button>
+            <button type="button" class="seg-tab" data-filter="windows">Windows Ready</button>
+          </div>
+        </div>
+
+        <div class="protocols-grid" id="protocolsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============================= HOW IT WORKS ============================= -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">How It Works</div>
+            <h2>4 Simple Steps</h2>
+          </div>
+        </div>
+
+        <div class="arch-diagram">
+          <div class="flow-row">
+            <div class="flow-node">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <h4>1. Config Sync</h4>
+              <p>Newest verified tweaks auto-sync from the cloud.</p>
+            </div>
+            <div class="flow-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+            <div class="flow-node">
+              <i class="fa-solid fa-microchip"></i>
+              <h4>2. ABI Match</h4>
+              <p>Picks the lightest build for your CPU.</p>
+            </div>
+            <div class="flow-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+            <div class="flow-node">
+              <i class="fa-solid fa-shield-halved"></i>
+              <h4>3. Verify</h4>
+              <p>Official signatures keep every update safe.</p>
+            </div>
+            <div class="flow-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+            <div class="flow-node">
+              <i class="fa-solid fa-route"></i>
+              <h4>4. Connect</h4>
+              <p>One tap encrypts traffic via 7 protocols.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Platform</th>
+                <th>Version</th>
+                <th>Architecture</th>
+                <th>Engines</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong><i class="fa-brands fa-android" style="color:var(--emerald);margin-right:6px;"></i>Android</strong></td>
+                <td id="matrixAndroidVer">v2.4</td>
+                <td>64-bit / 32-bit ARM, x86_64</td>
+                <td>SSH, SSL/SNI, WS, DNSTT, UDP, V2Ray</td>
+              </tr>
+              <tr>
+                <td><strong><i class="fa-brands fa-windows" style="color:var(--cyan);margin-right:6px;"></i>Windows</strong></td>
+                <td id="matrixWindowsVer">v1.0.0</td>
+                <td>Windows 10 / 11 (x64)</td>
+                <td>TUN, SSH, DNSTT, UDP, VMess/VLESS/Trojan</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= RATINGS & COMMENTS ============================= -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">Feedback</div>
+            <h2>Ratings &amp; Comments</h2>
+          </div>
+          <span class="badge badge-muted" id="reviewsSyncBadge">Syncing…</span>
+        </div>
+
+        <!-- Visible ONLY when signed in as Official Admin -->
+        <div class="admin-section-banner hidden" id="reviewsAdminBanner">
+          <div class="admin-banner-left">
+            <img src="assets/icon.png" alt="" class="admin-banner-logo" />
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong>Admin Mode Active</strong>
+                <span class="verified-admin-badge"><i class="fa-solid fa-circle-check"></i> Verified Admin</span>
+              </div>
+              <div class="admin-banner-sub" id="reviewsAdminEmail">Signed in as official admin — your comments &amp; replies display with the Verified Admin badge &amp; banner.</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" id="reviewsOpenStudioBtn">
+              <i class="fa-solid fa-sliders"></i> Admin Studio
+            </button>
+            <button type="button" class="btn btn-danger btn-sm" id="reviewsAdminSignOutBtn">
+              <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+            </button>
+          </div>
+        </div>
+
+        <div class="reviews-layout">
+          <div>
+            <div class="rating-summary-card">
+              <div class="big-rating">
+                <div class="big-score" id="avgRatingBig">—</div>
+                <div>
+                  <div class="stars-display" id="avgStarsDisplay">☆☆☆☆☆</div>
+                  <div class="rating-count"><span id="totalReviewsCount">0</span> reviews total</div>
+                </div>
+              </div>
+              <div class="rating-bars" id="ratingBars"></div>
+            </div>
+
+            <div class="review-form-card">
+              <h3 style="margin:0 0 14px;font-family:var(--font-display);font-size:1.08rem;">
+                <i class="fa-solid fa-pen-to-square" style="color:var(--brand-bright);margin-right:6px;"></i>
+                Rate &amp; Leave a Comment
+              </h3>
+              <form id="reviewForm">
+                <div class="field">
+                  <label>Your Rating *</label>
+                  <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Star rating">
+                    <button type="button" class="star-btn active" data-star="1" aria-label="1 star"><i class="fa-solid fa-star"></i></button>
+                    <button type="button" class="star-btn active" data-star="2" aria-label="2 stars"><i class="fa-solid fa-star"></i></button>
+                    <button type="button" class="star-btn active" data-star="3" aria-label="3 stars"><i class="fa-solid fa-star"></i></button>
+                    <button type="button" class="star-btn active" data-star="4" aria-label="4 stars"><i class="fa-solid fa-star"></i></button>
+                    <button type="button" class="star-btn active" data-star="5" aria-label="5 stars"><i class="fa-solid fa-star"></i></button>
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <div class="field">
+                    <label for="revName">Display Name *</label>
+                    <input type="text" id="revName" class="input" placeholder="e.g. Jean Paul" maxlength="48" required />
+                  </div>
+                  <div class="field">
+                    <label for="revPlatform">Platform</label>
+                    <select id="revPlatform" class="select">
+                      <option value="Android">Android</option>
+                      <option value="Windows">Windows</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="revVersion">App Version (optional)</label>
+                  <input type="text" id="revVersion" class="input" placeholder="e.g. 2.4 or 1.0.0" maxlength="20" />
+                </div>
+
+                <div class="field">
+                  <label for="revComment">Your Comment *</label>
+                  <textarea id="revComment" class="textarea" placeholder="Tell us how the speed, stability, or architecture match worked for you…" maxlength="800" required></textarea>
+                </div>
+
+                <label class="toggle-row hidden" id="adminPostToggleWrap" style="margin-bottom:14px;">
+                  <input type="checkbox" id="revPostAsAdmin" checked />
+                  <span>Post as <span class="verified-admin-badge" style="padding:2px 8px;font-size:0.68rem;"><i class="fa-solid fa-circle-check"></i> Verified Admin</span></span>
+                </label>
+
+                <button type="submit" class="btn btn-primary btn-full" id="submitReviewBtn">
+                  <i class="fa-solid fa-paper-plane"></i>
+                  <span>Post Rating &amp; Comment</span>
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div>
+            <div class="reviews-toolbar">
+              <div class="seg-tabs" id="reviewFilterTabs">
+                <button type="button" class="seg-tab active" data-rfilter="all">All</button>
+                <button type="button" class="seg-tab" data-rfilter="Android">Android</button>
+                <button type="button" class="seg-tab" data-rfilter="Windows">Windows</button>
+              </div>
+              <select id="reviewSortSelect" class="select" style="width:auto;min-width:155px;">
+                <option value="newest">Newest First</option>
+                <option value="highest">Highest Rated</option>
+                <option value="lowest">Lowest Rated</option>
+                <option value="helpful">Most Helpful</option>
+              </select>
+            </div>
+            <div class="reviews-list" id="reviewsList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================= FOOTER ============================= -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="assets/icon.png" alt="" style="width:28px;height:28px;border-radius:8px;" />
+        <div>
+          <strong style="color:var(--text);">ISHEMA GUARD</strong>
+          <div style="font-size:0.75rem;">Official Download &amp; Release Portal</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#downloads">Downloads</a>
+        <a href="#windows">Windows</a>
+        <a href="#protocols">Protocols</a>
+        <a href="#reviews">Reviews</a>
+        <a href="https://t.me/DemonTunnel" target="_blank" rel="noopener">Telegram Channel</a>
+        <a href="https://t.me/MullaRDevZ" target="_blank" rel="noopener">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================= ADMIN STUDIO MODAL ============================= -->
+  <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="adminModalTitle">
+          <i class="fa-solid fa-cloud-arrow-up" style="color:var(--brand-bright);"></i>
+          Admin Studio — Update Publisher &amp; Repo Sync
+        </h2>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span class="badge badge-emerald hidden" id="adminUserBadge"></span>
+          <button type="button" class="btn btn-ghost btn-sm hidden" id="adminSignOutBtn" title="Sign Out">
+            <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+          </button>
+          <button type="button" class="icon-btn" id="closeAdminBtn" aria-label="Close Admin Studio">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Firebase Email/Password Admin Login -->
+      <div id="adminLockScreen" class="modal-body hidden">
+        <form id="adminLoginForm" style="max-width:400px;margin:16px auto;">
+          <div style="text-align:center;margin-bottom:18px;">
+            <div class="analyzer-icon" style="margin:0 auto 12px;width:54px;height:54px;font-size:1.3rem;">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h3 style="margin:0 0 6px;font-family:var(--font-display);">Admin Sign In</h3>
+            <p style="font-size:0.83rem;color:var(--text-muted);margin:0;">
+              Sign in with your Firebase Authentication email &amp; password to publish updates and moderate comments.
+            </p>
+          </div>
+
+          <div class="field">
+            <label for="adminEmailInput">Admin Email</label>
+            <input type="email" id="adminEmailInput" class="input" placeholder="admin@yourdomain.com" autocomplete="username" required />
+          </div>
+
+          <div class="field">
+            <label for="adminPassInput">Password</label>
+            <input type="password" id="adminPassInput" class="input" placeholder="Enter password" autocomplete="current-password" required />
+          </div>
+
+          <div class="field">
+            <label for="adminApiKeyInput">Firebase Web API Key <span style="font-weight:400;color:var(--text-dim);">(saved only in this browser)</span></label>
+            <input type="password" id="adminApiKeyInput" class="input mono" placeholder="AIza… (Firebase Console → Project Settings)" autocomplete="off" />
+          </div>
+
+          <label class="toggle-row" style="margin-bottom:16px;">
+            <input type="checkbox" id="adminRememberCheck" checked />
+            <span>Keep me signed in on this browser</span>
+          </label>
+
+          <div id="adminLoginError" class="hidden" style="color:var(--rose);font-size:0.82rem;margin-bottom:12px;padding:9px 12px;border-radius:9px;background:var(--rose-soft);border:1px solid rgba(244,63,94,0.35);"></div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="adminUnlockBtn">
+            <i class="fa-solid fa-lock-open"></i> Sign In to Admin Studio
+          </button>
+        </form>
+      </div>
+
+      <!-- Unlocked Admin Workspace -->
+      <div id="adminWorkspace">
+        <div class="admin-tabs" role="tablist">
+          <button type="button" class="admin-tab active" data-atab="android">
+            <i class="fa-brands fa-android"></i> Android Update
+          </button>
+          <button type="button" class="admin-tab" data-atab="windows">
+            <i class="fa-brands fa-windows"></i> Windows Update
+          </button>
+          <button type="button" class="admin-tab" data-atab="configgen">
+            <i class="fa-solid fa-sliders"></i> Config Gen Watcher
+          </button>
+          <button type="button" class="admin-tab" data-atab="analytics">
+            <i class="fa-solid fa-chart-simple"></i> Stats &amp; Moderation
+          </button>
+          <button type="button" class="admin-tab" data-atab="settings">
+            <i class="fa-solid fa-gear"></i> Repo &amp; Security
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <!-- TAB 1: ANDROID PUBLISHER -->
+          <div id="adminTabAndroid">
+            <div class="admin-banner">
+              <div>
+                <div style="font-weight:700;font-size:0.9rem;">Auto-Detect from GitHub Releases</div>
+                <div style="font-size:0.77rem;color:var(--text-muted);" id="admAndroidDetectStatus">
+                  Pulls APKs by ABI directly from <code class="mono">MullaDev/iwacu_vpn</code> and fills the form below.
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <select id="admReleasePicker" class="select" style="width:auto;min-width:150px;">
+                  <option value="">Latest release…</option>
+                </select>
+                <button type="button" class="btn btn-secondary btn-sm" id="admDetectAndroidBtn">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i> Auto-Fill from GitHub
+                </button>
+                <button type="button" class="btn btn-ghost btn-sm" id="admLoadCurrentAndroidBtn">
+                  <i class="fa-solid fa-database"></i> Load Live Firestore
+                </button>
+              </div>
+            </div>
+
+            <div class="dropzone" id="admAndroidDropzone">
+              <i class="fa-solid fa-cloud-arrow-up" style="font-size:1.3rem;color:var(--brand-bright);margin-bottom:6px;"></i><br />
+              <strong>Upload APK(s) Directly to GitHub Release (Optional)</strong><br />
+              <span style="font-size:0.76rem;">Drop <code>app-arm64-v8a-release.apk</code>, <code>app-armeabi-v7a-release.apk</code>, or universal APK here (requires GitHub PAT in Repo &amp; Security tab).</span>
+              <input type="file" id="admAndroidFileInput" accept=".apk" multiple class="hidden" />
+            </div>
+
+            <div class="admin-grid-2">
+              <div class="field">
+                <label for="admAndVersion">Latest Version * (matches latest_version)</label>
+                <input type="text" id="admAndVersion" class="input mono" placeholder="e.g. 2.5" />
+              </div>
+              <div class="field">
+                <label for="admAndManual">Manual Download / Releases URL</label>
+                <input type="url" id="admAndManual" class="input mono" placeholder="https://github.com/MullaDev/iwacu_vpn/releases/tag/v2.5" />
+              </div>
+              <div class="field">
+                <label for="admAndArm64">ARM64 APK URL (inbuilt_url_arm64_v8a)</label>
+                <input type="url" id="admAndArm64" class="input mono" placeholder="https://.../app-arm64-v8a-release.apk" />
+              </div>
+              <div class="field">
+                <label for="admAndArmv7">ARMv7 APK URL (inbuilt_url_armeabi_v7a)</label>
+                <input type="url" id="admAndArmv7" class="input mono" placeholder="https://.../app-armeabi-v7a-release.apk" />
+              </div>
+              <div class="field">
+                <label for="admAndX86_64">x86_64 APK URL (optional)</label>
+                <input type="url" id="admAndX86_64" class="input mono" placeholder="https://.../app-x86_64-release.apk" />
+              </div>
+              <div class="field">
+                <label for="admAndUniversal">Universal APK URL (inbuilt_url fallback)</label>
+                <input type="url" id="admAndUniversal" class="input mono" placeholder="https://.../app-universal-release.apk" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="admAndNotes">Release Notes (one line per bullet)</label>
+              <textarea id="admAndNotes" class="textarea" placeholder="Improved connection stability&#10;Updated SlowDNS &amp; Hysteria engines"></textarea>
+            </div>
+
+            <label class="toggle-row">
+              <input type="checkbox" id="admAndForce" />
+              <span>Require this update (<code>force_update: true</code>)</span>
+            </label>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;">
+              <button type="button" class="btn btn-ghost btn-sm" id="admCopyAndroidJsonBtn">
+                <i class="fa-solid fa-code"></i> Copy Firestore JSON
+              </button>
+              <div style="display:flex;gap:10px;">
+                <a href="https://github.com/MullaDev/iwacu_vpn/releases/new" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
+                  <i class="fa-brands fa-github"></i> New GitHub Release
+                </a>
+                <button type="button" class="btn btn-emerald" id="admPublishAndroidBtn">
+                  <i class="fa-solid fa-cloud-arrow-up"></i> Publish to updates/app_update
+                </button>
+              </div>
+            </div>
+
+            <pre class="code-snippet" id="admAndroidJsonPreview" style="margin-top:14px;"></pre>
+          </div>
+
+          <!-- TAB 2: WINDOWS PUBLISHER -->
+          <div id="adminTabWindows" class="hidden">
+            <div class="admin-banner">
+              <div>
+                <div style="font-weight:700;font-size:0.9rem;">Windows Desktop Release Publisher</div>
+                <div style="font-size:0.77rem;color:var(--text-muted);" id="admWinDetectStatus">
+                  Publishes exact schema to <code class="mono">updates/windows_app_update</code>.
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary btn-sm" id="admDetectWinBtn">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i> Auto-Fill from GitHub
+                </button>
+                <button type="button" class="btn btn-ghost btn-sm" id="admLoadCurrentWinBtn">
+                  <i class="fa-solid fa-database"></i> Load Live Firestore
+                </button>
+              </div>
+            </div>
+
+            <div class="dropzone" id="admWinShaDropzone">
+              <i class="fa-solid fa-fingerprint" style="font-size:1.3rem;color:var(--cyan);margin-bottom:6px;"></i><br />
+              <strong>Calculate SHA-256 Locally &amp; Optionally Upload to GitHub Release</strong><br />
+              <span style="font-size:0.76rem;">Drop <code>iwacu_vpn_setup.exe</code> or portable <code>.zip</code> to compute SHA-256 instantaneously inside your browser (no upload required for hashing!).</span>
+              <input type="file" id="admWinFileInput" accept=".exe,.msi,.zip" class="hidden" />
+            </div>
+
+            <div class="admin-grid-2">
+              <div class="field">
+                <label for="admWinVersion">Latest Version * (matches latest_version)</label>
+                <input type="text" id="admWinVersion" class="input mono" placeholder="e.g. 1.0.1" />
+              </div>
+              <div class="field">
+                <label for="admWinManual">Manual Download / Releases URL</label>
+                <input type="url" id="admWinManual" class="input mono" placeholder="https://github.com/MullaDev/iwacu_vpn/releases" />
+              </div>
+              <div class="field">
+                <label for="admWinInstaller">Windows x64 Installer URL (.exe)</label>
+                <input type="url" id="admWinInstaller" class="input mono" placeholder="https://.../iwacu_vpn_setup.exe" />
+              </div>
+              <div class="field">
+                <label for="admWinPortable">Portable ZIP URL (optional)</label>
+                <input type="url" id="admWinPortable" class="input mono" placeholder="https://.../iwacu_vpn_portable.zip" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="admWinSha256">Installer SHA-256 Checksum</label>
+              <input type="text" id="admWinSha256" class="input mono" placeholder="64-character hex SHA-256 checksum" />
+            </div>
+
+            <div class="field">
+              <label for="admWinNotes">Release Notes (one line per bullet)</label>
+              <textarea id="admWinNotes" class="textarea" placeholder="Updated sing-box core&#10;Improved SlowDNS handshake"></textarea>
+            </div>
+
+            <label class="toggle-row">
+              <input type="checkbox" id="admWinForce" />
+              <span>Require this update (<code>force_update: true</code>)</span>
+            </label>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-ghost btn-sm" id="admCopyWinJsonBtn">
+                  <i class="fa-solid fa-code"></i> Copy Firestore JSON
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm hidden" id="admUploadWinAssetBtn">
+                  <i class="fa-solid fa-upload"></i> Upload Selected File to GitHub
+                </button>
+              </div>
+              <button type="button" class="btn btn-emerald" id="admPublishWinBtn">
+                <i class="fa-solid fa-cloud-arrow-up"></i> Publish to updates/windows_app_update
+              </button>
+            </div>
+
+            <pre class="code-snippet" id="admWinJsonPreview" style="margin-top:14px;"></pre>
+          </div>
+
+          <!-- TAB 3: CONFIG GEN WATCHER -->
+          <div id="adminTabConfigGen" class="hidden">
+            <div class="admin-banner">
+              <div>
+                <div style="font-weight:700;font-size:0.9rem;">IwacuConfigGen Auto-Detector</div>
+                <div style="font-size:0.77rem;color:var(--text-muted);">
+                  Compares GitHub Raw (<code>MullaDev/ivUpdat/configv1.json</code>) against Firestore (<code>configs/configv1</code>) using the same winner rule as the app.
+                </div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="admRefreshGenBtn">
+                <i class="fa-solid fa-rotate"></i> Check Both Sources
+              </button>
+            </div>
+
+            <div class="admin-grid-2" id="admConfigGenCards"></div>
+
+            <div class="picker-box" style="margin-top:16px;">
+              <label>Auto-Sync Watcher (while Admin Studio / tab is open)</label>
+              <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                <select id="admAutoWatchSelect" class="select" style="width:auto;min-width:210px;">
+                  <option value="0">Manual refresh only</option>
+                  <option value="5">Check every 5 minutes</option>
+                  <option value="15">Check every 15 minutes</option>
+                  <option value="30">Check every 30 minutes</option>
+                </select>
+                <span style="font-size:0.8rem;color:var(--text-muted);" id="admWatcherInfo">Alerts you automatically when a newer GitHub release or config version appears.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: ANALYTICS & MODERATION -->
+          <div id="adminTabAnalytics" class="hidden">
+            <div class="admin-banner">
+              <div>
+                <div style="font-weight:700;font-size:0.9rem;">Portal Downloads &amp; Rating Breakdown</div>
+                <div style="font-size:0.77rem;color:var(--text-muted);">Live counts stored in Firestore <code>updates/portal_stats</code>.</div>
+              </div>
+              <span class="badge badge-brand" id="admTotalDlBadge">0 total downloads</span>
+            </div>
+
+            <div class="analytics-bars" id="admDownloadBars"></div>
+
+            <h3 style="margin:24px 0 10px;font-family:var(--font-display);font-size:1rem;">Moderate User Comments</h3>
+            <div id="admModerationList" class="reviews-list"></div>
+          </div>
+
+          <!-- TAB 5: REPO & SECURITY SETTINGS -->
+          <div id="adminTabSettings" class="hidden">
+            <div class="admin-grid-2">
+              <div class="field">
+                <label for="setFsProject">Firebase Project ID</label>
+                <input type="text" id="setFsProject" class="input mono" />
+              </div>
+              <div class="field">
+                <label for="setGhOwner">GitHub Owner</label>
+                <input type="text" id="setGhOwner" class="input mono" />
+              </div>
+              <div class="field">
+                <label for="setGhRepo">GitHub Releases Repo (APKs / EXE)</label>
+                <input type="text" id="setGhRepo" class="input mono" />
+              </div>
+              <div class="field">
+                <label for="setGenRepo">IwacuConfigGen Repo</label>
+                <input type="text" id="setGenRepo" class="input mono" />
+              </div>
+              <div class="field">
+                <label for="setGenPath">Config JSON Path</label>
+                <input type="text" id="setGenPath" class="input mono" />
+              </div>
+              <div class="field">
+                <label for="setGhToken">GitHub Fine-Grained Token (optional, session/local only)</label>
+                <input type="password" id="setGhToken" class="input mono" placeholder="github_pat_… (Contents: Read &amp; Write)" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="setProxyUrl">Download Rename Proxy URL (from worker/download-proxy.js)</label>
+              <input type="url" id="setProxyUrl" class="input mono" placeholder="https://ishema-download.yourname.workers.dev" />
+            </div>
+
+            <div class="field">
+              <label for="setWebApiKey">Firebase Web API Key (stored only in this browser)</label>
+              <input type="password" id="setWebApiKey" class="input mono" placeholder="AIza… (from Firebase Console → Project Settings)" />
+            </div>
+
+            <p style="font-size:0.79rem;color:var(--text-muted);margin:0 0 14px;">
+              <i class="fa-solid fa-shield-halved" style="color:var(--emerald);"></i>
+              <strong>Firebase Auth active:</strong> Every update publish sends your signed-in ID token. Pair with restricted
+              <code>firestore.rules</code> so only your email/UID can write to <code>updates/app_update</code> and <code>updates/windows_app_update</code>.
+              Your GitHub PAT and Web API Key are saved only in this browser.
+            </p>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-ghost btn-sm" id="setResetBtn">Reset Defaults</button>
+              </div>
+              <button type="button" class="btn btn-primary" id="setSaveBtn">
+                <i class="fa-solid fa-floppy-disk"></i> Save Settings
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/arch.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/ambient.js"></script>
+</body>
+</html>
